@@ -14,7 +14,7 @@ pipeline {
         }
         stage('Checkout from SCM') {
             steps {
-                git branch: 'main', credentialsId: 'github', url: 'https://github.com'
+                git branch: 'main', credentialsId: 'github', url: 'https://github.com/OM0126/Jenkins-test'
             }
         }
         stage('Build Application') {
