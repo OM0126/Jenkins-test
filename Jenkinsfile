@@ -2,10 +2,12 @@ pipeline {
     agent {
         label 'jenkins-agent'
     }
+
     tools {
         jdk 'java21'
         maven 'maven3'
     }
+
     environment {
         APP_NAME = "register-app-pipeline"
         RELEASE = "1.0.0"
@@ -14,27 +16,32 @@ pipeline {
         IMAGE_NAME = "${DOCKER_USER}" + "/" + "${APP_NAME}"
         IMAGE_TAG = "${RELEASE}-${BUILD_NUMBER}"
     }
+
     stages {
         stage('Cleanup Workspace') {
             steps {
                 cleanWs()
             }
         }
+
         stage('Checkout from SCM') {
             steps {
                 git branch: 'main', credentialsId: 'github', url: 'https://github.com/OM0126/Jenkins-test'
             }
         }
+
         stage('Build Application') {
             steps {
                 sh 'mvn clean package'
             }
         }
+
         stage('Test Application') {
             steps {
                 sh 'mvn test'
             }
         }
+
         stage("SonarQube Analysis") {
             steps {
                 script {
@@ -44,6 +51,7 @@ pipeline {
                 }
             }
         }
+
         stage("Quality Gate") {
             steps {
                 script {
@@ -51,6 +59,7 @@ pipeline {
                 }
             }
         }
+
         stage("Build & Push Docker Image") {
             steps {
                 script {
@@ -61,6 +70,14 @@ pipeline {
                         docker_image.push("${IMAGE_TAG}")
                         docker_image.push('latest')
                     }
+                }
+            }
+        }
+
+        stage("Trivy Scan") {
+            steps {
+                script {
+                    sh ('docker run -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image ashfaque9x/register-app-pipeline:latest --no-progress --scanners vuln  --exit-code 0 --severity HIGH,CRITICAL --format table')
                 }
             }
         }
