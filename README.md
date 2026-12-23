@@ -367,14 +367,6 @@ Through this project, I gained practical experience in:
 
 This project helped me understand not only how to deploy an application but also how to investigate and resolve issues when different components fail.
 
-## Future Improvements
-
-- Configure and verify Slack notifications.
-- Implement Horizontal Pod Autoscaling.
-- Perform application load testing.
-- Improve infrastructure monitoring.
-- Configure stricter security and quality gates.
-- Improve Docker image and vulnerability database cache management.
 
 ## Continuous Delivery Repository
 
