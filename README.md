@@ -1,7 +1,8 @@
 
 # End-to-End DevSecOps CI/CD Pipeline on AWS EKS
 
-![Project Architecture](images/architecture.webp)
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/ba87d6d6-a19d-43fd-8294-2085c5bcfb2b" />
+
 
 ## Project Overview
 
@@ -381,8 +382,4 @@ The CD pipeline, Kubernetes manifests and Argo CD deployment details are availab
 
 [GitOps Continuous Delivery Repository](https://github.com/OM0126/gitops-Jenkins-test)
 
-## Author
 
-Om Yengantiwar
-
-GitHub: [OM0126](https://github.com/OM0126)
